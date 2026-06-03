@@ -62,7 +62,7 @@ async with MiraClient(api_key="your-api-key") as client:
 
 ### Error Handling
 
-Implement robust error handling:
+Handle validation and request errors:
 
 ```python
 try:
@@ -76,17 +76,17 @@ except Exception as e:
     print(f"An error occurred: {e}")
 ```
 
-### Custom Node Configuration
+### Custom Model Provider
 
-For specialized deployments:
+Route a request to your own model endpoint by passing a `model_provider`:
 
 ```python
 response = await client.chat_completions_create(
-    model="your-model",
+    model="your-chosen-model",
     messages=[{"role": "user", "content": "Hello"}],
-    mira_node={
-        "base_url": "https://custom-node.com",
-        "api_key": "node-api-key"
+    model_provider={
+        "base_url": "https://your-provider.com/v1",
+        "api_key": "your-provider-api-key"
     }
 )
 ```

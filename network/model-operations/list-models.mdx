@@ -1,13 +1,13 @@
 ---
 title: "List Models"
-description: "Explore available AI models on Mira Network"
+description: "List the AI models available on Mira Network with list_models() and learn how to pick a model ID for chat completions."
 icon: "cube"
 iconType: "light"
 ---
 
 ## List Available Models
 
-The `list_models()` method allows you to explore the diverse range of AI models available on Mira Network.
+Use `list_models()` to see the models available on Mira Network and get the IDs you pass to chat completions.
 
 ### Example
 
@@ -16,30 +16,33 @@ from mira_network import MiraClient
 
 async def explore_models():
     async with MiraClient(api_key="your-api-key") as client:
-        # Get list of available models
-        models = await client.list_models()
-        print("Available models:", models)
+        result = await client.list_models()
 
-        # Get detailed information about models
-        for model in models:
-            print(f"\nModel: {model}")
-            # You can use this model ID in chat_completions_create()
+        # Each entry's "id" is the model name you pass to chat_completions_create()
+        for model in result["data"]:
+            print(model["id"])
 ```
 
 ### Response Structure
 
+`list_models()` returns an OpenAI-style object with a `data` array:
+
 ```python
-[
-    "gpt-4o",
-    "deepseek-r1",
-    "claude-3.5-sonnet",
-    "llama-3.3-70b-instruct",
-    // ... other available models
-]
+{
+    "object": "list",
+    "data": [
+        {"id": "claude-haiku-4.5", "object": "model"},
+        {"id": "gpt-5.2", "object": "model"},
+        {"id": "gpt-4o-mini", "object": "model"},
+        {"id": "gemini-3-flash", "object": "model"},
+        {"id": "deepseek-v3.2", "object": "model"}
+        # ... model availability may change over time
+    ]
+}
 ```
 
 ### Usage Notes
 
-- Check available models before making completion requests
-- Different models may have different capabilities and pricing
-- Model availability may vary based on your subscription tier
+- Pass a model's `id` as the `model` argument in [chat completions](/network/model-operations/generate).
+- Different models have different capabilities and per-token pricing.
+- The available models can change over time, so fetch this list rather than hardcoding it.

@@ -1,17 +1,19 @@
 ---
 title: "Quickstart"
-description: "Get started with Mira Network SDK"
+description: "Make your first Mira Network call in minutes: chat completions, streaming responses, multi-turn conversations, and error handling with the Python SDK."
 icon: "rocket"
 iconType: "light"
 ---
 
-## Quick Start Guide
+This guide walks you through your first calls with the Mira Network Python SDK.
 
-Let's walk through basic usage patterns of the Mira Network SDK.
+<Note>
+  **Before you start:** [install the SDK](/network/get-started/installation) and have your API key ready (it starts with `sk-mira-`). The examples read it from the `MIRA_API_KEY` environment variable — replace `"your-api-key"` with your own key or set that variable.
+</Note>
 
-### Basic Chat Completion
+## Basic Chat Completion
 
-Here's a simple example to get started:
+Send a message and read the model's reply:
 
 ```python
 from mira_network import MiraClient
@@ -19,7 +21,7 @@ from mira_network import MiraClient
 async def main():
     async with MiraClient(api_key="your-api-key") as client:
         response = await client.chat_completions_create(
-            model="gpt-4o",       # You can choose any available model of your choice
+            model="gpt-4o-mini",  # See list_models() for all available models
             messages=[
                 {"role": "user", "content": "What is the capital of France?"}
             ]
@@ -31,7 +33,7 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-### Streaming Responses
+## Streaming Responses
 
 For real-time responses:
 
@@ -47,7 +49,7 @@ async def stream_response():
             print(chunk["choices"][0]["delta"]["content"], end="")
 ```
 
-### Managing Conversations
+## Managing Conversations
 
 Handle multi-turn conversations:
 
@@ -64,9 +66,9 @@ async with MiraClient(api_key="your-api-key") as client:
     )
 ```
 
-### Error Handling
+## Error Handling
 
-Implement robust error handling:
+Handle validation and request errors:
 
 ```python
 try:
@@ -82,6 +84,7 @@ except Exception as e:
 
 ## Next Steps
 
-- Explore [Advanced Features](/documentation/advanced-features)
-- Check out [API Reference](/documentation/api-reference)
-- Learn about [Best Practices](/documentation/best-practices)
+- Learn to [Generate Text](/network/model-operations/generate) with more options
+- Browse the available [Models](/network/model-operations/list-models)
+- Manage your [API Tokens](/network/token-operations/create-api-token)
+- Check your [Credit Balance](/network/credit-operations/getting-credit)

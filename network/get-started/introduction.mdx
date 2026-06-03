@@ -5,50 +5,41 @@ icon: "house"
 iconType: "light"
 ---
 
-## What is Mira Network SDK?
+## What Is Mira Network?
 
 Mira Network SDK is your unified interface to the world of AI language models, providing a seamless way to integrate multiple language models while offering advanced routing, load balancing, and flow management capabilities.
 
-The SDK offers several key capabilities:
+## What You Get
 
-- 🔄 **Smart Model Routing**: Route requests across different models
-- ⚖️ **Load Balancing**: Distribute workload across nodes
-- 🌊 **Flow Management**: Handle request patterns efficiently
-- 🔌 **Universal Integration**: Single API for multiple models
-- 📊 **Usage Tracking**: Monitor your model usage
+- **One unified API** — a single, OpenAI-style `chat/completions` endpoint for every model.
+- **Model routing** — switch between models by name; no provider-specific code.
+- **Streaming** — token-by-token responses for real-time interfaces.
+- **Usage tracking & credits** — every request is metered against one balance you can monitor.
+- **Python SDK + REST** — an async-first `mira-network` client, or plain HTTP for any language.
 
-## Why Choose Mira Network SDK?
+## How It Compares
 
-| Feature                | Mira SDK                   | Traditional Approach    |
-| ---------------------- | -------------------------- | ----------------------- |
-| 🔄 Multi-model Support | Single unified API         | Separate APIs per model |
-| ⚖️ Load Balancing      | Built-in                   | Custom implementation   |
-| 🌊 Flow Control        | Automatic handling         | Manual implementation   |
-| 📊 Usage Tracking      | Integrated                 | Custom tracking needed  |
-| 🛡️ Error Handling      | Standardized across models | Model-specific handling |
+|                  | Mira Network            | Per-provider integration   |
+| ---------------- | ----------------------- | -------------------------- |
+| Models           | One API for many        | A separate API for each    |
+| Switching models | Change one string       | Re-integrate each provider |
+| Billing          | One credit balance      | Separate invoices          |
+| Response format  | Consistent across models | Differs per provider       |
+| Streaming        | Built in                | Per-provider handling      |
 
-## Key Features
+## What You'll Need
 
-- 🔌 Simple, intuitive API
-- 🔄 Async-first design
-- 🌊 Streaming support
-- 🔐 Error handling
-- 🛠️ Customizable nodes
-- 📊 Usage tracking
+1. **Python 3.8+** to use the SDK — or any HTTP client to call the REST API directly.
+2. **A Mira API key** — sign up at [console.mira.network](https://console.mira.network) and create a key (keys start with `sk-mira-`).
+3. **Credits** on your account to cover model usage.
 
-## Perfect For
+## Next Steps
 
-- 🤖 AI Applications
-- 📝 Text Generation
-- 🔍 Search Enhancement
-- 🎮 Interactive Systems
-
-## Getting Started
-
-To begin using the Mira Network SDK, you'll need:
-
-1. **Python Environment**: Python 3.8 or higher
-2. **Mira API Key**: Sign up at [Mira Console](https://console.mira.network) to obtain your API key
-3. **Installation**: Install via pip (see next section)
-
-Ready to start? Head to the [Installation](/documentation/get-started/installation) guide.
+<CardGroup cols={2}>
+  <Card title="Install the SDK" icon="download" href="/network/get-started/installation">
+    Install and configure the Mira Network Python SDK.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/network/get-started/quickstart">
+    Make your first API call in a few minutes.
+  </Card>
+</CardGroup>

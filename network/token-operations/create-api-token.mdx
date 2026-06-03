@@ -1,6 +1,6 @@
 ---
 title: "Creating an API Token"
-description: "Create new API tokens for authentication"
+description: "Create Mira Network API tokens with create_api_token() and an ApiTokenRequest. Tokens start with sk-mira- and authenticate your requests."
 icon: "key"
 iconType: "light"
 ---
@@ -11,34 +11,37 @@ Generate new API tokens for authentication using the `create_api_token()` method
 
 ### Example
 
+`create_api_token()` takes an `ApiTokenRequest` (not a plain dict):
+
 ```python
-from mira_network import MiraClient
+from mira_network import MiraClient, ApiTokenRequest
 
 async def create_token():
     async with MiraClient(api_key="your-api-key") as client:
-        # Create new API token
-        new_token = await client.create_api_token({
-            "description": "Production API Key"
-        })
+        new_token = await client.create_api_token(
+            ApiTokenRequest(description="Production API Key")
+        )
         print(f"New token created: {new_token}")
-
 ```
 
 ### Response Structure
 
 ```python
 {
-    "token": "sk-mira-xxxx...",  # API keys start with sk-mira-
+    "id": "7b89fb91-ce54-49d5-b177-68f29cf670fa",  # token id
+    "token": "sk-mira-xxxx...",                      # the API key (starts with sk-mira-)
     "description": "Production API Key",
-    "created_at": "2024-01-01T00:00:00Z"
+    "meta_data": {},
+    "created_at": "2026-01-01T00:00:00.000Z"
 }
 ```
 
+<Warning>
+  The full `token` value is only returned here, at creation time. Copy and store it securely — you can't retrieve it again later.
+</Warning>
+
 ### Usage Notes
 
-- Store tokens securely
-- Use descriptive names for easy identification
-- Keep track of token creation dates
-- Monitor usage metrics in [Mira Console](https://console.mira.network/api-keys) with detailed analytics
-- API keys always start with `sk-mira-`
-```
+- The full token is shown only at creation — store it securely.
+- Use a clear `description` so you can identify the token later.
+- Manage tokens in the [Mira Console](https://console.mira.network/api-keys).

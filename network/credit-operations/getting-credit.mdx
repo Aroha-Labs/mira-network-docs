@@ -1,7 +1,6 @@
-
 ---
 title: "Checking Credits"
-description: "Monitor your credit balance and usage"
+description: "Check your Mira Network credit balance and monitor usage with the Python SDK's get_user_credits() method to avoid service interruptions."
 icon: "wallet"
 iconType: "light"
 ---
@@ -25,12 +24,11 @@ async def check_credits():
 
 ```python
 {
-    "amount": 150.75    # Current balance in USD
+    "credits": 150.75    # Current balance in USD
 }
 ```
 
 ### Usage Notes
 
-- Monitor credits regularly to ensure uninterrupted service
-- View detailed credit analytics in [Mira Console Credit History](https://console.mira.network/credit-history)
-- Credits are consumed based on model usage and request volume
+- Credits are consumed per request, based on the model and token usage.
+- See per-transaction detail with [`get_credits_history()`](/network/credit-operations/viewing-credit-history) or in the [Mira Console](https://console.mira.network/credit-history).

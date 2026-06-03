@@ -1,0 +1,128 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "maple",
+  "name": "mira",
+  "colors": {
+    "primary": "#0D9373",
+    "light": "#07C983",
+    "dark": "#0D9373"
+  },
+  "favicon": "/mira_favicon.svg",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Network",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "network/get-started/introduction",
+              "network/get-started/installation",
+              "network/get-started/quickstart"
+            ]
+          },
+          {
+            "group": "Model Operations",
+            "pages": [
+              "network/model-operations/list-models",
+              "network/model-operations/generate"
+            ]
+          },
+          {
+            "group": "Token Operations",
+            "pages": [
+              "network/token-operations/create-api-token",
+              "network/token-operations/listing-api-tokens",
+              "network/token-operations/deleting-api-token"
+            ]
+          },
+          {
+            "group": "Credit Operations",
+            "pages": [
+              "network/credit-operations/getting-credit",
+              "network/credit-operations/viewing-credit-history"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Flows",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "flows/get-started/introduction",
+              "flows/get-started/installation",
+              "flows/get-started/models"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "flows/core-concepts/elemental-flows",
+              "flows/core-concepts/compound-flows",
+              "flows/core-concepts/datasets-and-rag"
+            ]
+          },
+          {
+            "group": "How To Guides",
+            "pages": [
+              "flows/how-to-guides/using-marketplace-flows",
+              "flows/how-to-guides/building-elemental-flows",
+              "flows/how-to-guides/building-compound-flows",
+              "flows/how-to-guides/implementing-rag-capabilities",
+              "flows/how-to-guides/saving-&-customising-marketplace-flows",
+              "flows/how-to-guides/empowering-flows-with-actions"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Examples",
+        "groups": [
+          {
+            "group": "Examples",
+            "pages": [
+              "examples/examples",
+              "examples/tutorials"
+            ]
+          }
+        ]
+      }
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "Community",
+          "href": "https://discord.com/invite/mira-network",
+          "icon": "discord"
+        }
+      ]
+    }
+  },
+  "logo": {
+    "light": "/logo/logo-png-light.png",
+    "dark": "/logo/logo-png-dark.png",
+    "href": "https://docs.mira.network/network/get-started/introduction"
+  },
+  "background": {
+    "decoration": "gradient"
+  },
+  "navbar": {
+    "primary": {
+      "type": "button",
+      "label": "Console",
+      "href": "https://console.mira.network"
+    }
+  },
+  "search": {
+    "prompt": "Search documentation..."
+  },
+  "footer": {
+    "socials": {
+      "x": "https://x.com/Mira_Network",
+      "github": "https://github.com/Aroha-Labs/flow-docs",
+      "linkedin": "https://www.linkedin.com/company/mira-aroha-labs"
+    }
+  }
+}
